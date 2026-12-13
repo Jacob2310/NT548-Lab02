@@ -56,6 +56,12 @@ variable "public_key_path" {
   default     = "~/.ssh/nt548-lab2.pub"
 }
 
+variable "public_key" {
+  description = "Noi dung SSH public key (dung trong CI/CD). De trong thi doc tu public_key_path"
+  type        = string
+  default     = ""
+}
+
 variable "ami_ssm_parameter" {
   description = "SSM parameter chua AMI ID moi nhat (mac dinh Amazon Linux 2023)"
   type        = string

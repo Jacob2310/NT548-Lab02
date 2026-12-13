@@ -1,6 +1,25 @@
 # Test toan bo stack (root module) voi mock provider: kiem tra cac module
 # duoc noi day dung voi nhau.
 mock_provider "aws" {
+  # Lab 2: ARN gia hop le cho tai nguyen VPC Flow Logs
+  mock_resource "aws_cloudwatch_log_group" {
+    defaults = {
+      arn = "arn:aws:logs:ap-southeast-1:123456789012:log-group:/vpc/test/flow-logs"
+    }
+  }
+
+  mock_resource "aws_iam_role" {
+    defaults = {
+      arn = "arn:aws:iam::123456789012:role/test-role"
+    }
+  }
+
+  mock_resource "aws_kms_key" {
+    defaults = {
+      arn = "arn:aws:kms:ap-southeast-1:123456789012:key/00000000-0000-0000-0000-000000000000"
+    }
+  }
+
   mock_data "aws_availability_zones" {
     defaults = {
       names = ["ap-southeast-1a", "ap-southeast-1b"]

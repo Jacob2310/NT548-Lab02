@@ -32,3 +32,9 @@ variable "root_volume_size" {
   type    = number
   default = 8
 }
+
+variable "iam_instance_profile" {
+  description = "IAM instance profile gan cho EC2 (Lab 2: SSM)"
+  type        = string
+  default     = null
+}

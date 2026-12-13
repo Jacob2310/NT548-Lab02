@@ -4,7 +4,10 @@ resource "aws_instance" "this" {
   subnet_id                   = var.subnet_id
   vpc_security_group_ids      = var.security_group_ids
   key_name                    = var.key_name
-  associate_public_ip_address = var.associate_public_ip_address
+  associate_public_ip_address = var.associate_public_ip_address #checkov:skip=CKV_AWS_88:Public EC2 (bastion) can Public IP theo yeu cau bai lab
+  iam_instance_profile        = var.iam_instance_profile
+  monitoring                  = true # Lab 2 (Checkov CKV_AWS_126): detailed monitoring
+  ebs_optimized               = true # Lab 2 (Checkov CKV_AWS_135)
 
   # Bat buoc IMDSv2 (chong tan cong SSRF lay credentials)
   metadata_options {

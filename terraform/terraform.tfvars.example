@@ -8,3 +8,6 @@ public_key_path     = "~/.ssh/nt548-lab2.pub"
 
 # Thay bang IP public cua ban: curl -s https://checkip.amazonaws.com
 allowed_ssh_cidr = "203.0.113.10/32"
+
+# (CI/CD) Co the truyen thang noi dung public key thay cho public_key_path
+# public_key = "ssh-ed25519 AAAA... nt548"

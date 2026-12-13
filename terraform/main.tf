@@ -1,4 +1,5 @@
 data "aws_availability_zones" "available" {
+  #checkov:skip=CKV_AWS_394:Chi lay AZ dau tien, danh sach AZ mo rong khong anh huong
   state = "available"
 }
 
@@ -12,7 +13,7 @@ locals {
 
 resource "aws_key_pair" "this" {
   key_name   = "${var.project_name}-key"
-  public_key = file(pathexpand(var.public_key_path))
+  public_key = var.public_key != "" ? var.public_key : file(pathexpand(var.public_key_path))
 }
 
 # 1. VPC + Subnets + Internet Gateway + Default Security Group
@@ -67,6 +68,7 @@ module "public_ec2" {
   security_group_ids          = [module.security_groups.public_sg_id]
   key_name                    = aws_key_pair.this.key_name
   associate_public_ip_address = true
+  iam_instance_profile        = aws_iam_instance_profile.ec2.name
 
   depends_on = [module.route_tables]
 }
@@ -81,6 +83,7 @@ module "private_ec2" {
   security_group_ids          = [module.security_groups.private_sg_id]
   key_name                    = aws_key_pair.this.key_name
   associate_public_ip_address = false
+  iam_instance_profile        = aws_iam_instance_profile.ec2.name
 
   # Can NAT + route san sang de instance cap nhat goi khi khoi dong
   depends_on = [module.route_tables]
