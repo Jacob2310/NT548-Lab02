@@ -22,3 +22,9 @@ variable "private_subnet_cidr" {
 variable "availability_zone" {
   type = string
 }
+
+variable "flow_log_retention_days" {
+  description = "So ngay luu VPC Flow Logs (Lab 2)"
+  type        = number
+  default     = 365
+}
