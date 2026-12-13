@@ -1,4 +1,5 @@
 resource "aws_vpc" "this" {
+  #checkov:skip=CKV2_AWS_12:Thiet ke Lab 1 - Default SG chi cho phep traffic noi bo trong chinh SG, khong mo CIDR nao
   cidr_block           = var.vpc_cidr
   enable_dns_support   = true
   enable_dns_hostnames = true
@@ -8,6 +9,7 @@ resource "aws_vpc" "this" {
 
 # Public Subnet: instance duoc gan Public IP, route ra Internet qua IGW
 resource "aws_subnet" "public" {
+  #checkov:skip=CKV_AWS_130:Thiet ke Lab 1 - Public Subnet tu gan Public IP cho bastion
   vpc_id                  = aws_vpc.this.id
   cidr_block              = var.public_subnet_cidr
   availability_zone       = var.availability_zone

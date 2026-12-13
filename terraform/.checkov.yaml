@@ -1,0 +1,12 @@
+# Cấu hình Checkov cho Terraform
+framework:
+  - terraform
+compact: true
+quiet: false
+download-external-modules: false
+skip-check:
+  # Egress 0.0.0.0/0 là cần thiết để EC2 cập nhật gói qua NAT/IGW
+  - CKV_AWS_382
+skip-path:
+  # Unit test dung mock provider, khong phai ha tang that
+  - tests

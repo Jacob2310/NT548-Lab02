@@ -1,5 +1,6 @@
 # Public EC2 SG: chi cho SSH (22) tu mot IP cu the
 resource "aws_security_group" "public_ec2" {
+  #checkov:skip=CKV2_AWS_5:SG duoc gan vao EC2 o module ec2 (Checkov khong theo doi qua module)
   name        = "${var.name}-public-ec2-sg"
   description = "Allow SSH only from a specific IP"
   vpc_id      = var.vpc_id
@@ -25,6 +26,7 @@ resource "aws_vpc_security_group_egress_rule" "public_all" {
 
 # Private EC2 SG: chi nhan ket noi tu cac instance mang Public EC2 SG
 resource "aws_security_group" "private_ec2" {
+  #checkov:skip=CKV2_AWS_5:SG duoc gan vao EC2 o module ec2 (Checkov khong theo doi qua module)
   name        = "${var.name}-private-ec2-sg"
   description = "Allow inbound only from the Public EC2 security group"
   vpc_id      = var.vpc_id
@@ -44,6 +46,7 @@ resource "aws_vpc_security_group_ingress_rule" "private_from_public" {
 }
 
 resource "aws_vpc_security_group_ingress_rule" "private_icmp_from_public" {
+  #checkov:skip=CKV_AWS_277:ICMP chi tu Public EC2 SG (referenced SG), khong mo 0.0.0.0/0
   security_group_id            = aws_security_group.private_ec2.id
   description                  = "ICMP (ping) from Public EC2 SG"
   ip_protocol                  = "icmp"
