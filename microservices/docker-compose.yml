@@ -1,0 +1,21 @@
+# Chạy toàn bộ microservices trên Docker (local)
+services:
+  user-service:
+    build: ./user-service
+    image: ${DOCKER_REGISTRY:-nt548}/user-service:${TAG:-latest}
+    environment:
+      - APP_VERSION=${TAG:-latest}
+    ports: ["3001:3001"]
+
+  product-service:
+    build: ./product-service
+    image: ${DOCKER_REGISTRY:-nt548}/product-service:${TAG:-latest}
+    environment:
+      - APP_VERSION=${TAG:-latest}
+    ports: ["5000:5000"]
+
+  frontend:
+    build: ./frontend
+    image: ${DOCKER_REGISTRY:-nt548}/frontend:${TAG:-latest}
+    ports: ["8080:8080"]
+    depends_on: [user-service, product-service]
