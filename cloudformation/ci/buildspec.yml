@@ -1,0 +1,62 @@
+# AWS CodeBuild: kiem tra template CloudFormation (nested stacks tu Lab 1)
+# 1) cfn-lint  2) unit test pytest  3) aws cloudformation package
+# 4) validate-template  5) Taskcat (trien khai thu that roi tu xoa)
+version: 0.2
+
+env:
+  variables:
+    RUN_TASKCAT: "true"   # dat "false" de bo qua Taskcat (tiet kiem thoi gian/chi phi)
+  # ARTIFACT_BUCKET duoc truyen tu CodeBuild project (pipeline.yaml)
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - pip install --upgrade pip
+      - pip install -r tests/requirements.txt taskcat
+      - cfn-lint --version
+
+  pre_build:
+    commands:
+      - cd $CODEBUILD_SRC_DIR/cloudformation
+      - echo "=== [1/5] cfn-lint ==="
+      - cfn-lint | tee cfn-lint-report.txt
+      - cfn-lint ci/pipeline.yaml
+      - echo "=== [2/5] Unit test template (pytest) ==="
+      - cd $CODEBUILD_SRC_DIR && pytest -v --junitxml=cloudformation/reports/pytest.xml cloudformation/tests
+
+  build:
+    commands:
+      - cd $CODEBUILD_SRC_DIR/cloudformation
+      - echo "=== [3/5] Dong goi nested stacks len S3 ==="
+      - mkdir -p build
+      - aws cloudformation package --template-file main.yaml --s3-bucket $ARTIFACT_BUCKET --s3-prefix nested --output-template-file build/packaged.yaml
+      - echo "=== [4/5] validate-template ==="
+      - aws cloudformation validate-template --template-body file://build/packaged.yaml
+      - |
+        if [ "$RUN_TASKCAT" = "true" ]; then
+          echo "=== [5/5] Taskcat test run ==="
+          taskcat test run --output-directory taskcat_outputs --minimal-output
+        else
+          echo "Bo qua Taskcat (RUN_TASKCAT=$RUN_TASKCAT)"; mkdir -p taskcat_outputs
+        fi
+
+  post_build:
+    commands:
+      - cd $CODEBUILD_SRC_DIR/cloudformation
+      - mkdir -p $CODEBUILD_SRC_DIR/build_output
+      - cp build/packaged.yaml ci/params-dev.json $CODEBUILD_SRC_DIR/build_output/
+      - cp cfn-lint-report.txt $CODEBUILD_SRC_DIR/build_output/ || true
+      - cp -r taskcat_outputs $CODEBUILD_SRC_DIR/build_output/ || true
+
+reports:
+  cfn-unit-tests:
+    files:
+      - cloudformation/reports/pytest.xml
+    file-format: JUNITXML
+
+artifacts:
+  base-directory: build_output
+  files:
+    - "**/*"
