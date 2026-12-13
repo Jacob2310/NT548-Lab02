@@ -1,0 +1,13 @@
+{
+  "Parameters": {
+    "ProjectName": "nt548-lab2",
+    "AvailabilityZone": "ap-southeast-1a",
+    "AllowedSshCidr": "203.0.113.10/32",
+    "KeyName": "nt548-lab2-key",
+    "InstanceType": "t3.micro"
+  },
+  "Tags": {
+    "Project": "nt548-lab2",
+    "ManagedBy": "CloudFormation"
+  }
+}

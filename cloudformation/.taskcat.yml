@@ -1,0 +1,15 @@
+# Taskcat: trien khai thu template da dong goi (build/packaged.yaml) roi tu xoa.
+# Can Key Pair "nt548-lab2-key" co san trong region (xem README).
+project:
+  name: nt548-lab2-cfn
+  regions:
+    - ap-southeast-1
+  template: build/packaged.yaml
+tests:
+  default:
+    parameters:
+      ProjectName: taskcat-nt548
+      AvailabilityZone: $[taskcat_genaz_1]
+      AllowedSshCidr: 10.255.255.255/32
+      KeyName: nt548-lab2-key
+      InstanceType: t3.micro
