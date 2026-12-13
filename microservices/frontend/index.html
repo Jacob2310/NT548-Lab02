@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>NT548 Lab02 - Microservices Demo</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 900px; margin: 2rem auto; padding: 0 1rem; }
+    h1 { color: #0b5394; }
+    table { border-collapse: collapse; width: 100%; margin-bottom: 2rem; }
+    th, td { border: 1px solid #ccc; padding: .4rem .6rem; text-align: left; }
+    th { background: #f3f6fa; }
+    caption { text-align: left; color: #666; padding-bottom: .3rem; }
+  </style>
+</head>
+<body>
+  <h1>NT548 Lab02 – Microservices Demo</h1>
+  <h2>Users <small id="user-health"></small></h2>
+  <table id="users"><caption>Danh sách người dùng từ user-service</caption><tr><th>ID</th><th>Name</th><th>Email</th></tr></table>
+  <h2>Products <small id="product-health"></small></h2>
+  <table id="products"><caption>Danh sách sản phẩm từ product-service</caption><tr><th>ID</th><th>Name</th><th>Price</th><th>Stock</th></tr></table>
+  <script>
+    async function load(url, tableId, cols) {
+      const table = document.getElementById(tableId);
+      try {
+        const rows = await (await fetch(url)).json();
+        rows.forEach(r => {
+          const tr = table.insertRow();
+          cols.forEach(c => { tr.insertCell().textContent = r[c]; });
+        });
+      } catch (e) {
+        table.insertRow().insertCell().textContent = 'Không gọi được ' + url;
+      }
+    }
+    load('/api/users', 'users', ['id', 'name', 'email']);
+    load('/api/products', 'products', ['id', 'name', 'price', 'stock']);
+  </script>
+</body>
+</html>
