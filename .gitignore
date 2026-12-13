@@ -18,6 +18,6 @@ __pycache__/
 
 # SSH keys
 *.pem
-nt548-lab1
+nt548-lab2
 tfplan
 *.tfplan

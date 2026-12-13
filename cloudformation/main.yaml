@@ -1,12 +1,12 @@
 AWSTemplateFormatVersion: "2010-09-09"
 Description: >-
-  NT548 Lab1 - Stack goc: ghep cac module (nested stacks) VPC, NAT Gateway,
+  NT548 Lab2 - Stack goc: ghep cac module (nested stacks) VPC, NAT Gateway,
   Route Tables, Security Groups, EC2. Dong goi bang `aws cloudformation package`.
 
 Parameters:
   ProjectName:
     Type: String
-    Default: nt548-lab1
+    Default: nt548-lab2
   VpcCidr:
     Type: String
     Default: 10.0.0.0/16

@@ -7,7 +7,7 @@ Chay:
 
 Bien moi truong:
   IAC_TOOL      terraform | cloudformation (mac dinh terraform)
-  STACK_NAME    ten stack CloudFormation (mac dinh nt548-lab1-cfn)
+  STACK_NAME    ten stack CloudFormation (mac dinh nt548-lab2-cfn)
   AWS_REGION    region (mac dinh ap-southeast-1)
   SSH_KEY_PATH  private key; neu co thi chay them test ket noi SSH/NAT that
   OUTPUTS_JSON  (tuy chon) file JSON chua san cac ID, bo qua viec doc output
@@ -49,7 +49,7 @@ def _load_outputs():
         raw = json.loads(subprocess.check_output(
             ["terraform", "output", "-json"], cwd=LAB_ROOT / "terraform"))
         return {k: raw[tf]["value"] for k, (tf, _) in OUTPUT_MAP.items()}
-    stack = os.environ.get("STACK_NAME", "nt548-lab1-cfn")
+    stack = os.environ.get("STACK_NAME", "nt548-lab2-cfn")
     cfn = boto3.client("cloudformation", region_name=REGION)
     outs = cfn.describe_stacks(StackName=stack)["Stacks"][0]["Outputs"]
     raw = {o["OutputKey"]: o["OutputValue"] for o in outs}

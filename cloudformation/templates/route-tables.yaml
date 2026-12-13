@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: "2010-09-09"
-Description: NT548 Lab1 - Module Route Tables (Public -> IGW, Private -> NAT Gateway)
+Description: NT548 Lab2 - Module Route Tables (Public -> IGW, Private -> NAT Gateway)
 
 Parameters:
   ProjectName:

@@ -2,19 +2,19 @@
 # Dong goi nested stacks len S3 va trien khai stack CloudFormation.
 # Bien moi truong (tuy chon):
 #   AWS_REGION        (mac dinh ap-southeast-1)
-#   STACK_NAME        (mac dinh nt548-lab1-cfn)
-#   KEY_NAME          (mac dinh nt548-lab1-key; phai ton tai san trong region)
+#   STACK_NAME        (mac dinh nt548-lab2-cfn)
+#   KEY_NAME          (mac dinh nt548-lab2-key; phai ton tai san trong region)
 #   ALLOWED_SSH_CIDR  (mac dinh: IP public hien tai cua ban /32)
-#   ARTIFACT_BUCKET   (mac dinh nt548-lab1-cfn-<account-id>-<region>)
+#   ARTIFACT_BUCKET   (mac dinh nt548-lab2-cfn-<account-id>-<region>)
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
 
 REGION="${AWS_REGION:-ap-southeast-1}"
-STACK_NAME="${STACK_NAME:-nt548-lab1-cfn}"
-KEY_NAME="${KEY_NAME:-nt548-lab1-key}"
+STACK_NAME="${STACK_NAME:-nt548-lab2-cfn}"
+KEY_NAME="${KEY_NAME:-nt548-lab2-key}"
 ACCOUNT_ID="$(aws sts get-caller-identity --query Account --output text)"
-BUCKET="${ARTIFACT_BUCKET:-nt548-lab1-cfn-${ACCOUNT_ID}-${REGION}}"
+BUCKET="${ARTIFACT_BUCKET:-nt548-lab2-cfn-${ACCOUNT_ID}-${REGION}}"
 ALLOWED_SSH_CIDR="${ALLOWED_SSH_CIDR:-$(curl -s https://checkip.amazonaws.com | tr -d '[:space:]')/32}"
 AZ="${AVAILABILITY_ZONE:-$(aws ec2 describe-availability-zones --region "$REGION" \
   --query 'AvailabilityZones[0].ZoneName' --output text)}"

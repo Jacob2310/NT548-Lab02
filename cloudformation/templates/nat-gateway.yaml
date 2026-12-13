@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: "2010-09-09"
-Description: NT548 Lab1 - Module NAT Gateway (Elastic IP + NAT Gateway trong Public Subnet)
+Description: NT548 Lab2 - Module NAT Gateway (Elastic IP + NAT Gateway trong Public Subnet)
 
 Parameters:
   ProjectName:

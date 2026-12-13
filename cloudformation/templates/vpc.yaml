@@ -1,5 +1,5 @@
 AWSTemplateFormatVersion: "2010-09-09"
-Description: NT548 Lab1 - Module VPC (VPC, Public/Private Subnet, Internet Gateway, Default Security Group)
+Description: NT548 Lab2 - Module VPC (VPC, Public/Private Subnet, Internet Gateway, Default Security Group)
 
 Parameters:
   ProjectName:

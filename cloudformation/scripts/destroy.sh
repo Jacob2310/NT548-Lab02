@@ -2,7 +2,7 @@
 # Xoa stack CloudFormation (va cac nested stack) de tranh phat sinh chi phi NAT/EC2.
 set -euo pipefail
 REGION="${AWS_REGION:-ap-southeast-1}"
-STACK_NAME="${STACK_NAME:-nt548-lab1-cfn}"
+STACK_NAME="${STACK_NAME:-nt548-lab2-cfn}"
 
 aws cloudformation delete-stack --region "$REGION" --stack-name "$STACK_NAME"
 echo ">> Dang xoa $STACK_NAME ..."

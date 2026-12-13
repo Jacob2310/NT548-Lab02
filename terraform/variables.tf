@@ -7,7 +7,7 @@ variable "aws_region" {
 variable "project_name" {
   description = "Tien to dat ten cho tat ca tai nguyen"
   type        = string
-  default     = "nt548-lab1"
+  default     = "nt548-lab2"
 }
 
 variable "vpc_cidr" {
@@ -51,9 +51,9 @@ variable "instance_type" {
 }
 
 variable "public_key_path" {
-  description = "Duong dan file public key SSH (vd ~/.ssh/nt548-lab1.pub) de tao Key Pair"
+  description = "Duong dan file public key SSH (vd ~/.ssh/nt548-lab2.pub) de tao Key Pair"
   type        = string
-  default     = "~/.ssh/nt548-lab1.pub"
+  default     = "~/.ssh/nt548-lab2.pub"
 }
 
 variable "ami_ssm_parameter" {
